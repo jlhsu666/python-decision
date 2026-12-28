@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
-import urllib
+import urllib.request
+import urllib.error
 import json
 
 import os
