@@ -5,11 +5,13 @@ import json
 import os
 app=Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__),'templates'))
 
-@app.route('/')
-@app.route('/api/index.py')
-@app.route('/api')
-@app.route('/api/')
+@app.route('/', methods=['GET','POST'])
+@app.route('/api/index.py', methods=['GET','POST'])
+@app.route('/api', methods=['GET','POST'])
+@app.route('/api/', methods=['GET','POST'])
 def home():
+  if request.method=='POST':
+    return descision()
   return render_template("form.html")
 
 @app.route('/decision',methods=['GET','POST'])
@@ -52,4 +54,14 @@ def descision():
     print (error.info())
     
   htmlstr = htmlstr + "</body></html>"
-  return htmlstr
+  return htmlstr 
+  
+  
+
+
+
+@app.route('/<path:path>', methods=['GET','POST'])
+def catch_all(path):
+  if path.rstrip('/').endswith('decision'):
+    return descision()
+  return home()
