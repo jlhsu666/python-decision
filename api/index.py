@@ -52,14 +52,4 @@ def descision():
     print (error.info())
     
   htmlstr = htmlstr + "</body></html>"
-  return htmlstr 
-  
-  
-
-
-
-@app.route('/<path:path>', methods=['GET','POST'])
-def catch_all(path):
-  if path.rstrip('/').endswith('decision'):
-    return descision()
-  return home()
+  return htmlstr
