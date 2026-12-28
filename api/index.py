@@ -2,26 +2,31 @@ from flask import Flask, request, render_template
 import urllib
 import json
 
-app=Flask(__name__)
+import os
+app=Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__),'templates'))
 
 @app.route('/')
+@app.route('/api/index.py')
+@app.route('/api')
+@app.route('/api/')
 def home():
   return render_template("form.html")
 
 @app.route('/decision',methods=['GET','POST'])
+@app.route('/api/decision',methods=['GET','POST'])
 def descision():
   data = {
         "Inputs": {
           "input1": [
             {
-              "Pregnancies": request.values['p1'],
-              "Glucose": request.values['p2'],
-              "BloodPressure": request.values['p3'],
-              "SkinThickness": request.values['p4'],
-              "Insulin": request.values['p5'],
-              "BMI": request.values['p6'],
-              "DiabetesPedigreeFunction": 111,
-              "Age": request.values['p7'],
+              "Pregnancies": 0,
+              "Glucose": 137,
+              "BloodPressure": 40,
+              "SkinThickness": 35,
+              "Insulin": 168,
+              "BMI": 43.1,
+              "DiabetesPedigreeFunction": 2.288,
+              "Age": 33,
               "Outcome": 1
             }
           ]
