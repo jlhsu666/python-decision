@@ -37,7 +37,7 @@ def descision():
 
   htmlstr = "<html><body>"
   try:
-    response = urllib.request.yrlopen(req)
+    response = urllib.request.urlopen(req)
     result = json.loads(response.read())
     htmlstr = htmlstr + "依據您輸入的參數，經過我們的決策模型比對分析，罹患糖尿病的機率為："
     htmlstr = htmlstr + str(result['Results']['WebServiceOutput0'][0]['Scored Labels'])
