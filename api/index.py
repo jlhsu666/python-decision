@@ -22,14 +22,14 @@ def descision():
         "Inputs": {
           "input1": [
             {
-              "Pregnancies": 0,
-              "Glucose": 137,
-              "BloodPressure": 40,
-              "SkinThickness": 35,
-              "Insulin": 168,
-              "BMI": 43.1,
+              "Pregnancies": float(request.form.get("p1") or 0),
+              "Glucose": float(request.form.get("p2") or 137),
+              "BloodPressure": float(request.form.get("p3") or 40),
+              "SkinThickness": float(request.form.get("p4") or 35),
+              "Insulin": float(request.form.get("p5") or 168),
+              "BMI": float(request.form.get("p6") or 43.1),
               "DiabetesPedigreeFunction": 2.288,
-              "Age": 33,
+              "Age": float(request.form.get("p7") or 33),
               "Outcome": 1
             }
           ]
@@ -45,14 +45,13 @@ def descision():
 
   htmlstr = "<html><body>"
   try:
-    response = urllib.request.urlopen(req)
+    response = urllib.request.urlopen(req, timeout=10)
     result = json.loads(response.read())
     htmlstr = htmlstr + "依據您輸入的參數，經過我們的決策模型比對分析，罹患糖尿病的機率為："
     htmlstr = htmlstr + str(result['Results']['WebServiceOutput0'][0]['Scored Labels'])
 
-  except urllib.error.HTTPError as error:
-    print("The request failed with status code: " + str(error.code))
-    print (error.info())
+  except Exception as error:
+    htmlstr = htmlstr + "決策模型服務目前沒有回應（" + type(error).__name__ + "），請稍後再試。表單已成功送出，輸入資料為：" + str(dict(request.form))
     
   htmlstr = htmlstr + "</body></html>"
   return htmlstr 
